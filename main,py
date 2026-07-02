@@ -1,0 +1,68 @@
+from auth import login
+
+from employee import (
+    add_employee,
+    view_employees,
+    search_employee,
+    update_employee,
+    delete_employee
+)
+
+from report import salary_report
+from api_data import fetch_random_employee
+from generator_data import read_employee_generator
+
+
+def menu():
+    while True:
+        print("\n" + "=" * 50)
+        print("      EMPLOYEE MANAGEMENT SYSTEM")
+        print("=" * 50)
+        print("1. Add Employee")
+        print("2. View Employees")
+        
+        print("3. Search Employee")
+        print("4. Update Employee")
+        print("5. Delete Employee")
+        print("6. Salary Report")
+        print("7. Fetch Random Employee (API)")
+        print("8. Read Employee Records (Generator)")
+        print("9. Exit")
+
+        choice = input("\nEnter Your Choice: ")
+
+        if choice == "1":
+            add_employee()
+
+        elif choice == "2":
+            view_employees()
+
+        elif choice == "3":
+            search_employee()
+
+        elif choice == "4":
+            update_employee()
+
+        elif choice == "5":
+            delete_employee()
+
+        elif choice == "6":
+            salary_report()
+
+        elif choice == "7":
+            fetch_random_employee()
+
+        elif choice == "8":
+            read_employee_generator()
+
+        elif choice == "9":
+            print("\nThank You for Using Employee Management System!")
+            break
+
+        else:
+            print("\nInvalid Choice! Please Try Again.")
+
+
+if __name__ == "__main__":
+    if login():
+        menu()
